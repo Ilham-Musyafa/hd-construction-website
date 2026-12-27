@@ -33,13 +33,18 @@
           popovertarget="site-menu"
           popovertargetaction="toggle"
           aria-controls="site-menu"
+          aria-expanded="false"
         >
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <svg class="icon-open" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
-          <span>Menu</span>
+          <svg class="icon-close" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" hidden>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+          <span class="menu-label">Menu</span>
         </button>
 
         <ul id="site-menu" class="site-menu" popover="auto">
@@ -196,7 +201,7 @@
 
         <div class="mobile-carousel" data-carousel="services" role="region" aria-roledescription="carousel" aria-label="Daftar Layanan HD Construction">
           <div class="carousel-bar">
-            <span class="carousel-hint">Geser untuk melihat layanan lainnya</span>
+            <span class="carousel-hint">Geser layanan lainnya</span>
             <div class="carousel-nav">
               <button type="button" class="carousel-btn" data-direction="previous" aria-label="Layanan sebelumnya">&larr;</button>
               <button type="button" class="carousel-btn" data-direction="next" aria-label="Layanan berikutnya">&rarr;</button>
@@ -580,7 +585,7 @@
 
           <div class="mobile-carousel" data-carousel="videos" role="region" aria-roledescription="carousel" aria-label="Dokumentasi Video Proyek">
             <div class="carousel-bar">
-              <span class="carousel-hint">Geser untuk melihat video proyek</span>
+              <span class="carousel-hint">Geser video proyek</span>
               <div class="carousel-nav">
                 <button type="button" class="carousel-btn" data-direction="previous" aria-label="Video sebelumnya">&larr;</button>
                 <button type="button" class="carousel-btn" data-direction="next" aria-label="Video berikutnya">&rarr;</button>
@@ -874,7 +879,7 @@
               <p class="form-error" id="form-error" role="alert" hidden></p>
 
               <button type="submit" class="btn btn-primary btn-full btn-lg" id="submit-whatsapp-btn">
-                Kirim Konsultasi via WhatsApp
+                Kirim via WhatsApp
               </button>
             </form>
           </div>

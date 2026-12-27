@@ -68,6 +68,20 @@ if (header && headerInner && siteMenu) {
     window.addEventListener('resize', syncNavbarLayout);
   }
 
+  // Sync Menu / Tutup state when mobile popover opens or closes
+  const menuBtn = document.getElementById('menu-button');
+  const iconOpen = menuBtn?.querySelector('.icon-open');
+  const iconClose = menuBtn?.querySelector('.icon-close');
+  const menuLabel = menuBtn?.querySelector('.menu-label');
+
+  siteMenu.addEventListener('toggle', (event) => {
+    const isOpen = event.newState === 'open';
+    menuBtn?.setAttribute('aria-expanded', String(isOpen));
+    if (iconOpen) iconOpen.hidden = isOpen;
+    if (iconClose) iconClose.hidden = !isOpen;
+    if (menuLabel) menuLabel.textContent = isOpen ? 'Tutup' : 'Menu';
+  });
+
   // Close mobile popover smoothly when clicking a section link
   siteMenu.addEventListener('click', (event) => {
     const link = event.target.closest('a');

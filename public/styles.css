@@ -1752,12 +1752,18 @@ dialog.lightbox-dialog::backdrop {
    ========================================================================== */
 @media (max-width: 768px) {
   :root {
-    --header-height: 62px;
+    --header-height: 60px;
   }
 
   body {
     font-size: 15px;
     line-height: 1.55;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+    min-block-size: 44px;
   }
 
   .logo-mark {
@@ -1770,157 +1776,178 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .menu-button {
-    padding: 0.45rem 0.85rem;
+    min-block-size: 40px;
+    padding: 0.45rem 0.9rem;
     font-size: 0.86rem;
   }
 
   .section {
-    padding-block: 2.5rem;
+    padding-block: 2.35rem;
   }
 
   .section-header {
-    gap: 0.55rem;
-    margin-block-end: 1.35rem;
+    gap: 0.5rem;
+    margin-block-end: 1.25rem;
   }
 
   .eyebrow {
     font-size: 0.7rem;
-    margin-block-end: 0.4rem;
+    letter-spacing: 0.09em;
+    margin-block-end: 0.35rem;
   }
 
   .section-title {
-    font-size: 1.48rem;
+    font-size: 1.45rem;
+    max-inline-size: none;
   }
 
   .section-lead {
     font-size: 0.89rem;
   }
 
-  /* Compact Hero */
+  /* Compact, Balanced Mobile Hero */
   .hero {
-    padding-block: 1.35rem 2rem;
+    padding-block: 1.25rem 1.75rem;
   }
 
   .hero-grid {
-    gap: 1.35rem;
+    gap: 1.2rem;
   }
 
   .hero-title {
-    font-size: 1.85rem;
-    margin-block-end: 0.75rem;
+    font-size: 1.78rem;
+    line-height: 1.13;
+    margin-block-end: 0.65rem;
   }
 
   .hero-desc {
-    font-size: 0.92rem;
-    margin-block-end: 1.15rem;
+    font-size: 0.91rem;
+    line-height: 1.55;
+    margin-block-end: 1.05rem;
   }
 
+  /* Equal-width side-by-side CTAs on mobile (no awkward mismatched stack) */
   .hero-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 0.6rem;
-    margin-block-end: 1rem;
+    margin-block-end: 0.95rem;
   }
 
   .hero-actions .btn-lg {
-    padding: 0.72rem 1.2rem;
-    font-size: 0.88rem;
+    padding: 0.72rem 0.75rem;
+    font-size: 0.85rem;
+    inline-size: 100%;
   }
 
   .hero-trust {
-    gap: 0.45rem 0.9rem;
-    font-size: 0.8rem;
+    gap: 0.35rem 0.85rem;
+    font-size: 0.79rem;
   }
 
   .hero-frame {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     border-radius: var(--radius-lg);
   }
 
+  .hero-img {
+    object-position: center 78%;
+  }
+
+  /* Sleek single-line pill caption so hero photo stays open and clear */
   .hero-caption {
-    inset-inline: 0.65rem;
+    inset-inline: 0.65rem auto;
     inset-block-end: 0.65rem;
-    padding: 0.55rem 0.8rem;
-    border-radius: 12px;
+    max-inline-size: calc(100% - 1.3rem);
+    padding: 0.42rem 0.78rem;
+    border-radius: var(--radius-pill);
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .caption-label {
-    font-size: 0.64rem;
+    display: none;
   }
 
   .caption-sub {
-    font-size: 0.82rem;
+    font-size: 0.76rem;
+    line-height: 1.25;
   }
 
   /* Compact Horizontal Row Value Strip */
   .value-strip {
-    margin-block-start: 1.5rem;
-    padding: 1rem 1.05rem;
+    margin-block-start: 1.25rem;
+    padding: 0.95rem 1rem;
     border-radius: var(--radius-lg);
-    gap: 0.85rem;
+    gap: 0.75rem;
   }
 
   .value-item {
     flex-direction: row;
     align-items: flex-start;
-    gap: 0.8rem;
+    gap: 0.75rem;
   }
 
   .value-item:not(:last-child) {
-    padding-block-end: 0.85rem;
+    padding-block-end: 0.75rem;
   }
 
   .value-icon {
-    inline-size: 38px;
-    block-size: 38px;
+    inline-size: 36px;
+    block-size: 36px;
     flex-shrink: 0;
   }
 
   .value-icon svg {
-    inline-size: 20px;
-    block-size: 20px;
+    inline-size: 19px;
+    block-size: 19px;
   }
 
   .value-title {
-    font-size: 0.95rem;
-    margin-block-end: 0.15rem;
+    font-size: 0.93rem;
+    margin-block-end: 0.12rem;
   }
 
   .value-text {
-    font-size: 0.82rem;
+    font-size: 0.81rem;
     line-height: 1.42;
   }
 
-  /* Mobile Horizontal Snap Carousel for Services & Videos */
+  /* Mobile Horizontal Snap Carousel for Services & Videos (44px Touch Targets) */
   .carousel-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    margin-block-end: 0.75rem;
+    gap: 0.5rem;
+    margin-block-end: 0.65rem;
   }
 
   .carousel-hint {
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--ink-muted);
+    white-space: nowrap;
   }
 
   .carousel-nav {
     display: inline-flex;
     gap: 0.45rem;
+    flex-shrink: 0;
   }
 
   .carousel-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: 34px;
-    block-size: 34px;
+    inline-size: 44px;
+    block-size: 44px;
     border-radius: 50%;
     border: 1.5px solid var(--border-strong);
     background: var(--bg-surface);
     color: var(--ink-primary);
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     cursor: pointer;
     touch-action: manipulation;
   }
@@ -1931,12 +1958,12 @@ dialog.lightbox-dialog::backdrop {
 
   .carousel-track {
     display: flex;
-    gap: 0.85rem;
+    gap: 0.8rem;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
     touch-action: manipulation;
-    padding-block: 0.15rem 0.5rem;
+    padding-block: 0.15rem 0.45rem;
     scrollbar-width: none;
   }
 
@@ -1950,8 +1977,9 @@ dialog.lightbox-dialog::backdrop {
     }
   }
 
+  /* Wider cards (88%) so bullets stay single-line and full descriptions read without ellipsis cutoff */
   .services-grid.carousel-track > .service-card {
-    flex: 0 0 83%;
+    flex: 0 0 88%;
     scroll-snap-align: start;
   }
 
@@ -1960,7 +1988,7 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .service-body {
-    padding: 1rem 1.05rem 1.1rem;
+    padding: 0.95rem 1.05rem 1.05rem;
   }
 
   .service-name {
@@ -1969,33 +1997,33 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .service-desc {
-    font-size: 0.85rem;
+    font-size: 0.86rem;
     line-height: 1.5;
     margin-block-end: 0.7rem;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   .service-points {
     margin-block-end: 0.85rem;
-    padding-block-start: 0.65rem;
-    gap: 0.3rem;
-    font-size: 0.8rem;
+    padding-block-start: 0.6rem;
+    gap: 0.28rem;
+    font-size: 0.81rem;
+  }
+
+  .service-link {
+    min-block-size: 36px;
   }
 
   .carousel-markers {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 0.35rem;
-    margin-block-start: 0.5rem;
+    gap: 0.1rem;
+    margin-block-start: 0.35rem;
   }
 
   .carousel-marker {
-    inline-size: 24px;
-    block-size: 24px;
+    inline-size: 32px;
+    block-size: 44px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -2008,71 +2036,85 @@ dialog.lightbox-dialog::backdrop {
 
   .carousel-marker::after {
     content: "";
-    inline-size: 7px;
-    block-size: 7px;
+    inline-size: 8px;
+    block-size: 8px;
     border-radius: var(--radius-pill);
     background: var(--border-strong);
     transition: inline-size 0.2s ease, background-color 0.2s ease;
   }
 
   .carousel-marker[aria-current="true"]::after {
-    inline-size: 20px;
+    inline-size: 22px;
     background: var(--brand-orange);
   }
 
-  /* Compact 7th Service: Pengadaan Material */
+  /* Compact 7th Service: Pengadaan Material with Full-Width Clean Actions */
   .material-feature {
-    margin-block-start: 1.25rem;
-    padding: 1.05rem;
+    margin-block-start: 1.1rem;
+    padding: 1rem;
     border-radius: var(--radius-lg);
-    gap: 1rem;
+    gap: 0.9rem;
   }
 
   .material-gallery {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
 
   .material-img-main,
   .material-img-sub {
-    block-size: 125px;
+    block-size: 120px;
     border-radius: 12px;
   }
 
   .material-title {
-    font-size: 1.2rem;
-    margin-block-end: 0.45rem;
+    font-size: 1.18rem;
+    margin-block-end: 0.4rem;
   }
 
   .material-desc {
     font-size: 0.86rem;
-    margin-block-end: 0.85rem;
+    margin-block-end: 0.8rem;
   }
 
   .material-chips {
-    gap: 0.35rem;
-    margin-block-end: 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-block-end: 0.95rem;
   }
 
   .material-chips span {
-    padding: 0.28rem 0.65rem;
-    font-size: 0.76rem;
+    padding: 0.38rem 0.55rem;
+    font-size: 0.74rem;
+    text-align: center;
+    border-radius: 10px;
+  }
+
+  .material-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
   }
 
   .material-actions .btn {
-    padding: 0.62rem 1.05rem;
-    font-size: 0.84rem;
+    inline-size: 100%;
+    padding: 0.7rem 1rem;
+    font-size: 0.86rem;
   }
 
-  /* Compact Filter Bar (Single-line horizontal scroll on mobile) */
+  /* Filter Bar with 40px+ Tap Targets & Right-Edge Scroll Fade Hint */
   .filter-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     padding-block-end: 0.25rem;
-    margin-block-end: 1.15rem;
+    padding-inline-end: 1.5rem;
+    margin-block-end: 1rem;
     gap: 0.45rem;
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   }
 
   .filter-bar::-webkit-scrollbar {
@@ -2081,14 +2123,15 @@ dialog.lightbox-dialog::backdrop {
 
   .filter-btn {
     flex-shrink: 0;
-    padding: 0.45rem 0.9rem;
-    font-size: 0.8rem;
+    min-block-size: 40px;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.82rem;
   }
 
-  /* Compact 2-Column Mobile Portfolio Grid + Show More Toggle */
+  /* Clean Uniform 2-Column Mobile Portfolio Grid */
   .portfolio-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
+    gap: 0.65rem;
   }
 
   .portfolio-grid.is-mobile-collapsed .portfolio-card.is-mobile-extra {
@@ -2100,22 +2143,33 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .portfolio-trigger img {
-    block-size: 125px;
+    block-size: 132px;
   }
 
   .portfolio-meta {
-    padding: 0.65rem 0.75rem 0.75rem;
+    padding: 0.6rem 0.7rem 0.72rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 
   .portfolio-cat {
-    font-size: 0.64rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
     margin-block-end: 0.2rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .portfolio-meta h3 {
-    font-size: 0.84rem;
-    line-height: 1.28;
+    font-size: 0.82rem;
+    line-height: 1.3;
     margin-block-end: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .portfolio-meta p {
@@ -2125,26 +2179,30 @@ dialog.lightbox-dialog::backdrop {
   .portfolio-more-wrap {
     display: flex;
     justify-content: center;
-    margin-block-start: 1.1rem;
+    margin-block-start: 1rem;
+  }
+
+  .portfolio-more-wrap .btn {
+    inline-size: 100%;
   }
 
   .portfolio-more-wrap[hidden] {
     display: none;
   }
 
-  /* Mobile Video Horizontal Snap Carousel */
+  /* Mobile Video Horizontal Snap Carousel (Portrait-Friendly Framing) */
   .video-showcase {
-    margin-block-start: 2rem;
-    padding-block-start: 1.75rem;
+    margin-block-start: 1.85rem;
+    padding-block-start: 1.5rem;
   }
 
   .video-header {
-    gap: 0.4rem;
-    margin-block-end: 1rem;
+    gap: 0.35rem;
+    margin-block-end: 0.9rem;
   }
 
   .video-section-title {
-    font-size: 1.22rem;
+    font-size: 1.2rem;
   }
 
   .video-lead {
@@ -2152,64 +2210,69 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .video-grid.carousel-track > .video-card {
-    flex: 0 0 84%;
+    flex: 0 0 78%;
     scroll-snap-align: start;
   }
 
   .video-wrap {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 5;
   }
 
   .video-info {
-    padding: 0.85rem 0.95rem;
+    padding: 0.8rem 0.9rem;
   }
 
   .video-info h4 {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     margin-block-end: 0.2rem;
   }
 
   .video-info p {
-    font-size: 0.81rem;
-    line-height: 1.45;
+    font-size: 0.8rem;
+    line-height: 1.42;
   }
 
-  /* 2x2 Compact Process Grid on Mobile */
+  /* Clean Compact 1-Column Horizontal-Row Process Steps (Easy to Scan, Shorter than Cramped 2x2) */
   .process-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
   }
 
   .process-card {
-    padding: 1rem 0.9rem;
+    padding: 0.9rem 1rem;
     border-radius: 14px;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 0.8rem;
+    align-items: start;
   }
 
   .process-step {
-    inline-size: 32px;
-    block-size: 32px;
-    border-radius: 9px;
-    font-size: 0.82rem;
-    margin-block-end: 0.65rem;
+    grid-row: span 2;
+    inline-size: 36px;
+    block-size: 36px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    margin-block-end: 0;
   }
 
   .process-card h3 {
-    font-size: 0.92rem;
-    margin-block-end: 0.35rem;
+    font-size: 0.95rem;
+    margin-block-end: 0.2rem;
   }
 
   .process-card p {
-    font-size: 0.79rem;
+    font-size: 0.82rem;
     line-height: 1.45;
   }
 
-  /* Compact About Montage */
+  /* Compact About Montage & Balanced Stats */
   .about-grid {
-    gap: 1.4rem;
+    gap: 1.25rem;
   }
 
   .about-media {
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
 
   .about-img-primary img {
@@ -2219,7 +2282,7 @@ dialog.lightbox-dialog::backdrop {
 
   .about-img-row {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
 
   .about-img-row img {
@@ -2228,43 +2291,49 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .about-content .section-title {
-    margin-block-end: 0.75rem;
+    margin-block-end: 0.65rem;
   }
 
   .about-text {
     font-size: 0.88rem;
-    margin-block-end: 0.7rem;
+    margin-block-end: 0.65rem;
   }
 
   .about-stats {
-    margin-block-start: 1.05rem;
-    gap: 0.6rem;
+    margin-block-start: 0.95rem;
+    gap: 0.55rem;
   }
 
   .stat-box {
-    padding: 0.72rem 0.85rem;
+    padding: 0.78rem 0.85rem;
     border-radius: 12px;
+    justify-content: center;
   }
 
   .stat-box dd {
-    font-size: 1rem;
+    font-size: 0.98rem;
+    line-height: 1.2;
   }
 
   .stat-box dt {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
   }
 
-  /* Compact FAQ Accordion */
+  /* Compact FAQ Accordion with Full-Width WhatsApp Button */
   .faq-layout {
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 
   .faq-intro .section-title {
-    margin-block-end: 0.5rem;
+    margin-block-end: 0.45rem;
   }
 
   .faq-intro .section-lead {
-    margin-block-end: 0.95rem;
+    margin-block-end: 0.85rem;
+  }
+
+  .faq-intro .btn {
+    inline-size: 100%;
   }
 
   .accordion {
@@ -2277,8 +2346,9 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .accordion summary {
-    padding-block: 0.88rem;
-    font-size: 0.91rem;
+    min-block-size: 48px;
+    padding-block: 0.8rem;
+    font-size: 0.9rem;
     gap: 0.6rem;
   }
 
@@ -2288,24 +2358,24 @@ dialog.lightbox-dialog::backdrop {
     font-size: 0.85rem;
   }
 
-  /* Compact Contact & Form */
+  /* Contact & Form — Eliminate Double-Padding Squeeze & Use 46px iOS-Safe Inputs */
   .contact-section {
     padding-block-start: 0.5rem;
   }
 
   .contact-shell {
-    padding: 1.15rem;
+    padding: 1.1rem 0.95rem;
     border-radius: var(--radius-lg);
-    gap: 1.35rem;
+    gap: 1.25rem;
   }
 
   .contact-lead {
-    font-size: 0.88rem;
-    margin-block-end: 1.1rem;
+    font-size: 0.87rem;
+    margin-block-end: 1rem;
   }
 
   .contact-list {
-    gap: 0.85rem;
+    gap: 0.8rem;
   }
 
   .contact-icon {
@@ -2315,21 +2385,21 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .contact-val {
-    font-size: 0.9rem;
+    font-size: 0.85rem;
   }
 
   .contact-form-card {
-    padding: 1.15rem;
+    padding: 1.05rem 0.95rem;
     border-radius: 14px;
   }
 
   .form-title {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
   }
 
   .form-subtitle {
-    font-size: 0.83rem;
-    margin-block-end: 1rem;
+    font-size: 0.82rem;
+    margin-block-end: 0.95rem;
   }
 
   .form-group {
@@ -2344,19 +2414,29 @@ dialog.lightbox-dialog::backdrop {
   .form-group input,
   .form-group select,
   .form-group textarea {
-    padding: 0.62rem 0.82rem;
-    font-size: 0.88rem;
+    min-block-size: 46px;
+    padding: 0.68rem 0.85rem;
+    font-size: 16px;
   }
 
-  /* Compact Footer (2-column links on mobile) */
+  .form-group textarea {
+    min-block-size: 86px;
+  }
+
+  .contact-form-card .btn-lg {
+    padding: 0.82rem 1rem;
+    font-size: 0.92rem;
+  }
+
+  /* Clean Readable Footer (1-column sections with compact spacing) */
   .site-footer {
-    padding-block: 2.5rem 4.75rem;
+    padding-block: 2.25rem 5rem;
   }
 
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem 1rem;
-    padding-block-end: 1.75rem;
+    gap: 1.35rem 1rem;
+    padding-block-end: 1.5rem;
   }
 
   .footer-brand,
@@ -2366,27 +2446,36 @@ dialog.lightbox-dialog::backdrop {
 
   .footer-links,
   .footer-contact {
-    gap: 0.4rem;
-    font-size: 0.82rem;
+    gap: 0.45rem;
+    font-size: 0.81rem;
+    line-height: 1.4;
   }
 
   .footer-bottom {
-    padding-block-start: 1.1rem;
+    padding-block-start: 1rem;
     font-size: 0.78rem;
   }
 
-  /* Compact Floating WhatsApp Pill */
+  /* Compact Circular WhatsApp FAB on Bottom-Left (Zero collision with Netlify badge on bottom-right & minimal overlap) */
   .wa-float {
-    inset-block-end: 0.9rem;
-    inset-inline-end: 0.9rem;
-    padding: 0.56rem 0.95rem;
-    font-size: 0.82rem;
-    gap: 0.4rem;
+    inset-block-end: 1rem;
+    inset-inline-start: 1rem;
+    inset-inline-end: auto;
+    inline-size: 50px;
+    block-size: 50px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 8px 22px rgba(27, 138, 75, 0.35);
+  }
+
+  .wa-float span {
+    display: none;
   }
 
   .wa-float svg {
-    inline-size: 18px;
-    block-size: 18px;
+    inline-size: 24px;
+    block-size: 24px;
   }
 }
 
