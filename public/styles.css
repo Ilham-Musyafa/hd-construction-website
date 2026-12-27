@@ -1781,6 +1781,10 @@ dialog.lightbox-dialog::backdrop {
     font-size: 0.86rem;
   }
 
+  .menu-button [hidden] {
+    display: none;
+  }
+
   .section {
     padding-block: 2.35rem;
   }
@@ -2385,7 +2389,12 @@ dialog.lightbox-dialog::backdrop {
   }
 
   .contact-val {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
+  }
+
+  .contact-val[href^="mailto:"] {
+    font-size: 0.78rem;
+    white-space: nowrap;
   }
 
   .contact-form-card {
