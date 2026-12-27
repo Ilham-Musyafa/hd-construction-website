@@ -1,0 +1,14 @@
+{
+  "name": "hd-construction-website",
+  "version": "1.0.0",
+  "description": "Website resmi HD Construction — Jasa Konstruksi, Pemasangan Batu Alam, Teraso, Marmer, Poles Marmer, Renovasi Rumah & Pengadaan Material.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
